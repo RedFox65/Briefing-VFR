@@ -1,0 +1,89 @@
+<!--
+© BRIEFING-VFR
+
+@Author : Clément COIRIER
+@Date : 14/09/2026
+@Version : 0.0.26
+-->
+
+<!DOCTYPE html>
+
+<html lang="fr">
+    
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Briefing-VFR</title>
+        <link rel="shortcut icon" href="" type="image/x-icon">
+        
+        <link rel="stylesheet" href="./css/style.css">
+        
+        <!-- MapLibreGl -->
+        <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.13.0/dist/maplibre-gl.css">
+        
+        <script type="module" src="./js/map.js"></script>
+    </head>
+
+    <body>
+    
+        <!-- Carte en fond de page -->
+        <div id="map"></div>
+        <!-- Coordonnées de la souris (lat, long) -->
+        <p id="coordinates"></p>
+        
+        <!-- Activation / Désactivation de la carte -->
+        <div class="panneau-controle">
+            <h4>Carte Aéronautique OACI (1:500 000)</h4>
+            <label>
+                <input type="checkbox" id="toggle-oaci" checked> Afficher la carte OACI
+            </label>
+            <label>
+                <input type="checkbox" id="toggle-marqueurs" checked> Afficher les aérodromes
+            </label>
+            <!-- <div style="margin-top: 8px;">
+                Opacité OACI : <input type="range" id="opacite-oaci" min="0" max="1" step="0.05" value="1">
+            </div> -->
+        </div>
+
+        <!-- Boutons d'informations -->
+        <button id="btn-notam">NOTAM</button>
+        
+        <button id="btn-aip" class="btn-infos actions-fen-infos"><img src="./images/svg/file-text.svg" alt=""></button>
+        <button id="btn-supaip" class="btn-infos actions-fen-infos"><img src="./images/svg/file-stack.svg" alt=""></button>
+        <button id="btn-metar" class="btn-infos actions-fen-infos"><img src="./images/svg/cloud-sun.svg" alt=""></button>
+        <button id="btn-taf" class="btn-infos actions-fen-infos"><img src="./images/svg/cloud-alert.svg" alt=""></button>
+        <button id="btn-temsi" class="btn-infos actions-fen-infos"><img src="./images/svg/thermometer-sun.svg" alt=""></button>
+        <button id="btn-wintem" class="btn-infos actions-fen-infos"><img src="./images/svg/wind.svg" alt=""></button>
+        
+        <!-- Fenêtre contenant les informations -->
+        <aside id="fen-infos" class="hidden">
+            <div id="fen-infos-titre">
+                <p id="type_infos"></p>
+                <img id="close-fen-infos" class="actions-fen-infos" src="./images/svg/x.svg" alt="">
+            </div>
+            <hr class="space-bar">
+            <div id="fen-infos-donnees">
+                <ul id="list-donnes">
+                    <li>TEST</li>
+                </ul>
+            </div>
+        </aside>
+        
+        <!-- Fenêtre contenant les NOTAM -->
+        <aside id="fen-notam" class="hidden">
+            <div>
+                <p>NOTAM</p>
+                <img id="close-fen-notam" src="./images/svg/x.svg" alt="">
+            </div>
+            <hr class="space-bar">
+        </aside>
+        
+        <footer class="avertissement">
+            <p>⚠️ Document d'information uniquement — Ne remplace pas la documentation officielle à jour du SIA (cartes, cartes VAC, NOTAM, SUP AIP) pour la préparation d'un vol VFR.</p>
+        </footer>
+        
+
+        <script type="module" src="./js/app.js"></script>
+    </body>
+
+</html>

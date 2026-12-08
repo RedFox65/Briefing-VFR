@@ -1,0 +1,71 @@
+/*
+####################
+#                  #
+#    FONCTIONS     #
+#                  #
+####################
+*/
+
+function affichage_fen_infos(ind_btn) {
+    /*--------- Affichage Fenêtre d'information (aside) ---------*/
+
+    let types_infos = ["AIP", "SUP-AIP", "METAR", "TAF", "TEMSI", "WINTEM", ""];
+
+    let balise_aside = document.getElementById("fen-infos");
+    let title_type = document.getElementById("type_infos");
+
+    // On vérifie que l'élément existe bien
+    if (balise_aside) {
+        // L'action est différente si le bouton fermer est cliqué
+        if (types_infos[ind_btn] === "") {
+            balise_aside.classList.add("hidden");
+        }
+        else {
+            title_type.textContent = types_infos[ind_btn];
+            balise_aside.classList.remove("hidden");
+        }
+    } else {
+        console.error("L'élément portant l'ID #fen-infos n'a pas été trouvé dans la page.");
+    }
+}
+
+
+function affichage_fen_notam() {
+    /*--------- Affichage Fenêtre NOTAM (aside) ---------*/
+
+    let balise_aside = document.getElementById("fen-notam");
+
+    // On vérifie que l'élément existe bien
+    if (balise_aside) {
+        // L'action est différente si le bouton fermer est cliqué
+        balise_aside.classList.toggle("hidden");
+    
+    } else {
+        console.error("L'élément portant l'ID #fen-notam n'a pas été trouvé dans la page.");
+    }
+}
+
+
+
+/*
+####################
+#                  #
+#    PROGRAMME     #
+#    PRINCIPAL     #
+#                  #
+####################
+*/
+
+const btn_fen_infos = document.querySelectorAll(".actions-fen-infos");
+const btn_fen_notam = document.querySelectorAll("#btn-notam, #close-fen-notam");
+
+
+// Ajoute un détecteur d'évènement sur les boutons
+btn_fen_infos.forEach((btn, ind) => {
+    btn.addEventListener("click", () => {affichage_fen_infos(ind)});
+});
+
+
+btn_fen_notam.forEach(btn => {
+    btn.addEventListener("click", affichage_fen_notam);
+});
