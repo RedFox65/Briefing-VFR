@@ -47,7 +47,24 @@ let AD_affiche = true;
 ####################
 */
 
-function initialiserCarte() {
+async function createAD() {
+
+    /*#################### Recuperer la liste des AD stockés ####################*/
+    // Chemin depuis index.html
+    let file_AD = await fetch("data/aerodromes/infos_AD.json");
+    let liste_AD_file = await file_AD.json();
+
+    /*#################### Creation des aerodromes à partir des infos recuperees ####################*/
+    // Transformation en Objet pour permettre le parcours
+    for (let [OACI, infos_AD] of Object.entries(liste_AD_file)) {
+        // Ajout des AD dans la liste
+        liste_AD.push(new AD(infos_AD[0], infos_AD[1], infos_AD[2], infos_AD[3], 
+                             infos_AD[4], infos_AD[5], infos_AD[6]));
+    }
+}
+
+
+async function initialiserCarte() {
 
     const MAP = new maplibregl.Map({
         container: 'map',
@@ -141,17 +158,16 @@ function initialiserCarte() {
     // #################### CREATION ET AFFICHAGE DES MARQUEURS D'AERODROMES ####################
 
     // Création des AD
-    liste_AD.push(new AD("Lannion", "LFRO", "118.405", 1600, 290, -3.4745, 48.7549));
-    liste_AD.push(new AD("Vannes", "LFRV", "122.605", 1500, 440, -2.724, 47.7233));
+    await createAD();
 
     // Création des marqueurs
-    liste_marqueursAD.push(new MarqueurAD(liste_AD[0]));
-    liste_marqueursAD.push(new MarqueurAD(liste_AD[1]));
+    for (let AD of liste_AD) {
+       liste_marqueursAD.push(new MarqueurAD(AD)); 
+    }
     MarqueurAD.creerAllMarqueursGeo(liste_marqueursAD);
 
     // Affichage les marqueurs
     MarqueurAD.afficherAllMarqueursGeo(liste_marqueursAD, MAP);
-
 }
 
 

@@ -61,7 +61,7 @@ export default class AD {
 
 
     set setNom(nom) {
-        let regex = /^[a-zA-Z\ \-]*$/gm;
+        let regex = /^[a-zA-ZÀ-ÿ\ \-']+$/gm;
 
         if (regex.test(nom)) {
             this.#nom = nom;
@@ -105,7 +105,7 @@ export default class AD {
     }
 
     set setAltitude(altitude) {
-        let regex = /^[0-9]{1,4}$/gm;
+        let regex = /^[1-9]{1}[0-9]{1,3}$/gm;
 
         if (regex.test(altitude)) {
             this.#altitude = altitude;
@@ -116,7 +116,7 @@ export default class AD {
     }
 
     set setLongitude(longitude) {
-        let regex = /^[\-]?[0-9]{1,3}.[0-9]{2,4}$/gm;
+        let regex = /^[\-]?[0-9]{1,3}\.[0-9]{1,4}$/gm;
 
         // Arrondi aux dix-millièmes pour avoir une précision d'environ 10 mètres
         longitude = Math.round(longitude * 10000) / 10000;
@@ -130,7 +130,7 @@ export default class AD {
     }
 
     set setLatitude(latitude) {
-        let regex = /^[\-]?[0-9]{1,3}.[0-9]{2,4}$/gm;
+        let regex = /^[\-]?[0-9]{1,3}\.[0-9]{1,4}$/gm;
 
         // Arrondi aux dix-millièmes pour avoir une précision d'environ 10 mètres
         latitude = Math.round(latitude * 10000) / 10000;

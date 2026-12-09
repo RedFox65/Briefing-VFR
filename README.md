@@ -17,7 +17,7 @@ Clément COIRIER
 
 ## Version
 
-v0.0.26
+v0.1.26
 
 version = (n° de modifications importantes.n° de modification mineure.année de sortie)
 

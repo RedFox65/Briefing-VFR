@@ -1,0 +1,88 @@
+{
+  "Hauts-de-France_et_Nord (LFA, LFQ)": [
+    "LFAB", "LFAC", "LFAD", "LFAE", "LFAF", "LFAG", "LFAH", "LFAI", "LFAJ", "LFAK",
+    "LFAL", "LFAM", "LFAN", "LFAO", "LFAP", "LFAQ", "LFAR", "LFAS", "LFAT", "LFAU",
+    "LFAV", "LFAW", "LFAX", "LFAY", "LFAZ",
+    "LFQA", "LFQB", "LFQC", "LFQD", "LFQE", "LFQF", "LFQG", "LFQH", "LFQI", "LFQJ",
+    "LFQK", "LFQL", "LFQM", "LFQN", "LFQO", "LFQP", "LFQQ", "LFQR", "LFQS", "LFQT",
+    "LFQU", "LFQV", "LFQW", "LFQX", "LFQY", "LFQZ"
+  ],
+  "Nouvelle-Aquitaine_et_Occitanie-Ouest (LFB, LFC, LFD)": [
+    "LFBA", "LFBC", "LFBD", "LFBE", "LFBF", "LFBG", "LFBH", "LFBI", "LFBJ", "LFBK",
+    "LFBL", "LFBM", "LFBN", "LFBO", "LFBP", "LFBQ", "LFBR", "LFBS", "LFBT", "LFBU",
+    "LFBV", "LFBW", "LFBX", "LFBY", "LFBZ",
+    "LFCA", "LFCB", "LFCC", "LFCD", "LFCE", "LFCF", "LFCG", "LFCH", "LFCI", "LFCJ",
+    "LFCK", "LFCL", "LFCM", "LFCN", "LFCO", "LFCP", "LFCQ", "LFCR", "LFCS", "LFCT",
+    "LFCU", "LFCV", "LFCW", "LFCX", "LFCY", "LFCZ",
+    "LFDA", "LFDB", "LFDC", "LFDD", "LFDE", "LFDF", "LFDG", "LFDH", "LFDI", "LFDJ",
+    "LFDK", "LFDL", "LFDM", "LFDN", "LFDO", "LFDP", "LFDQ", "LFDR", "LFDS", "LFDT",
+    "LFDU", "LFDV", "LFDW", "LFDX", "LFDY", "LFDZ"
+  ],
+  "Bretagne (LFR)": [
+    "LFEC", "LFRB", "LFRL", "LFRJ", "LFRU", "LFRO", "LFRT", "LFRD", "LFEB", "LFRN",
+    "LFER", "LFXQ", "LFRV", "LFEQ", "LFEA", "LFED", "LFRH", "LFES", "LFRQ", "LFRE",
+    "LFRZ", "LFRS", "LFFI"
+  ],
+  "Pays-de-la-Loire_et_Normandie (LFE, LFO)": [
+    "LFEA", "LFEB", "LFEC", "LFED", "LFEE", "LFEF", "LFEG", "LFEH", "LFEI", "LFEJ",
+    "LFEK", "LFEL", "LFEM", "LFEN", "LFEO", "LFEP", "LFEQ", "LFER", "LFES", "LFET",
+    "LFEU", "LFEV", "LFEW", "LFEX", "LFEY", "LFEZ",
+    "LFOA", "LFOB", "LFOC", "LFOD", "LFOE", "LFOF", "LFOG", "LFOH", "LFOI", "LFOJ",
+    "LFOK", "LFOL", "LFOM", "LFON", "LFOO", "LFOP", "LFOQ", "LFOR", "LFOS", "LFOT",
+    "LFOU", "LFOV", "LFOW", "LFOX", "LFOY", "LFOZ"
+  ],
+  "Ile-de-France_et_Centre-Val-de-Loire (LFF, LFP)": [
+    "LFFA", "LFFB", "LFFC", "LFFD", "LFFE", "LFFF", "LFFG", "LFFH", "LFFI", "LFFJ",
+    "LFFK", "LFFL", "LFFM", "LFFN", "LFFO", "LFFP", "LFFQ", "LFFR", "LFFS", "LFFT",
+    "LFFU", "LFFV", "LFFW", "LFFX", "LFFY", "LFFZ",
+    "LFPA", "LFPB", "LFPC", "LFPD", "LFPE", "LFPF", "LFPG", "LFPH", "LFPI", "LFPK",
+    "LFPL", "LFPM", "LFPN", "LFPO", "LFPP", "LFPQ", "LFPR", "LFPS", "LFPT", "LFPU",
+    "LFPV", "LFPX", "LFPY", "LFPZ"
+  ],
+  "Grand-Est_et_Bourgogne-Franche-Comte (LFG, LFJ, LFS)": [
+    "LFGA", "LFGB", "LFGC", "LFGD", "LFGE", "LFGF", "LFGG", "LFGH", "LFGI", "LFGJ",
+    "LFGK", "LFGL", "LFGM", "LFGN", "LFGO", "LFGP", "LFGQ", "LFGR", "LFGS", "LFGT",
+    "LFGU", "LFGV", "LFGW", "LFGX", "LFGY", "LFGZ",
+    "LFJA", "LFJB", "LFJC", "LFJD", "LFJE", "LFJF", "LFJG", "LFJH", "LFJI", "LFJL",
+    "LFJR", "LFJS", "LFJT", "LFJU",
+    "LFSA", "LFSB", "LFSC", "LFSD", "LFSE", "LFSF", "LFSG", "LFSH", "LFSI", "LFSJ",
+    "LFSK", "LFSL", "LFSM", "LFSN", "LFSO", "LFSP", "LFSQ", "LFSR", "LFSS", "LFST",
+    "LFSU", "LFSV", "LFSW", "LFSX", "LFSY", "LFSZ"
+  ],
+  "Auvergne-Rhone-Alpes (LFH, LFL)": [
+    "LFHA", "LFHB", "LFHC", "LFHD", "LFHE", "LFHF", "LFHG", "LFHH", "LFHI", "LFHJ",
+    "LFHK", "LFHL", "LFHM", "LFHN", "LFHO", "LFHP", "LFHQ", "LFHR", "LFHS", "LFHT",
+    "LFHU", "LFHV", "LFHW", "LFHX", "LFHY", "LFHZ",
+    "LFLA", "LFLB", "LFLC", "LFLD", "LFLE", "LFLG", "LFLH", "LFLI", "LFLJ", "LFLK",
+    "LFLL", "LFLM", "LFLN", "LFLO", "LFLP", "LFLQ", "LFLR", "LFLS", "LFLT", "LFLU",
+    "LFLV", "LFLW", "LFLX", "LFLY", "LFLZ"
+  ],
+  "PACA_et_Occitanie-Est (LFM, LFN, LFT)": [
+    "LFMA", "LFMC", "LFMD", "LFME", "LFMF", "LFMG", "LFMH", "LFMI", "LFMK", "LFML",
+    "LFMM", "LFMN", "LFMO", "LFMP", "LFMQ", "LFMR", "LFMS", "LFMT", "LFMU", "LFMV",
+    "LFMW", "LFMX", "LFMY", "LFMZ",
+    "LFNA", "LFNB", "LFNC", "LFNE", "LFNF", "LFNG", "LFNH", "LFNI", "LFNJ", "LFNL",
+    "LFNO", "LFNP", "LFNQ", "LFNR", "LFNS", "LFNT", "LFNU", "LFNV", "LFNW", "LFNX",
+    "LFNZ",
+    "LFTB", "LFTC", "LFTF", "LFTH", "LFTL", "LFTM", "LFTN", "LFTP", "LFTQ", "LFTR",
+    "LFTS", "LFTT", "LFTU", "LFTW", "LFTZ"
+  ],
+  "Corse (LFK)": [
+    "LFKB", "LFKC", "LFKF", "LFKG", "LFKJ", "LFKO", "LFKS", "LFKT"
+  ],
+  "Codes_speciaux_militaires_et_divers (LFI, LFK_hors_Corse, LFX, LFY, LFZ)": [
+    "LFIB", "LFID", "LFIF", "LFIG", "LFIH", "LFIK", "LFIL", "LFIM", "LFIN", "LFIP",
+    "LFIR", "LFIS", "LFIT", "LFIV", "LFIX", "LFIY",
+    "LFKA", "LFKD", "LFKE", "LFKH", "LFKI", "LFKL", "LFKM", "LFKN", "LFKP", "LFKQ",
+    "LFKR", "LFKU", "LFKV", "LFKW", "LFKX", "LFKY", "LFKZ",
+    "LFXA", "LFXB", "LFXC", "LFXD", "LFXE", "LFXF", "LFXG", "LFXH", "LFXI", "LFXJ",
+    "LFXK", "LFXL", "LFXM", "LFXN", "LFXO", "LFXP", "LFXQ", "LFXR", "LFXS", "LFXT",
+    "LFXU", "LFXV", "LFXW", "LFXX", "LFXY", "LFXZ",
+    "LFYA", "LFYB", "LFYC", "LFYD", "LFYE", "LFYF", "LFYG", "LFYH", "LFYI", "LFYJ",
+    "LFYK", "LFYL", "LFYM", "LFYN", "LFYO", "LFYP", "LFYQ", "LFYR", "LFYS", "LFYT",
+    "LFYU", "LFYV", "LFYW", "LFYX", "LFYY", "LFYZ",
+    "LFZA", "LFZB", "LFZC", "LFZD", "LFZE", "LFZF", "LFZG", "LFZH", "LFZI", "LFZJ",
+    "LFZK", "LFZL", "LFZM", "LFZN", "LFZO", "LFZP", "LFZQ", "LFZR", "LFZS", "LFZT",
+    "LFZU", "LFZV", "LFZW", "LFZX", "LFZY", "LFZZ"
+  ]
+}
