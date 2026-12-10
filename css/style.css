@@ -221,24 +221,30 @@ html, body {
     filter: invert(100%);
 }
 
-#list-donnes {
+.list-donnees {
     padding: 0;
     margin: 3em 1em;
 }
 
-#nom-donnee {
+.nom-donnee {
     list-style: none;
     font-size: var(--font-size-text);
     color: var(--color-text-liens);
     width: 100%;
     margin-bottom: 1.5em;
     padding: 0.25em;
-    cursor: pointer;
 }
 
-#nom-donnee:hover {
+.nom-donnee:hover {
     box-shadow: 0 3px 5px 0 black;
     border-radius: 5px;
+}
+
+.nom-donnee > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
 }
 
 
