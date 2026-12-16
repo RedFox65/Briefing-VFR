@@ -9,6 +9,7 @@
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.13.0/dist/maplibre-gl.mjs';
 import AD from "./AD.js";
 import MarqueurAD from "./MarqueurAD.js";
+import CoordinatesPoint from './CoordinatesPoint.js';
 
 
 /*
@@ -38,6 +39,9 @@ let liste_AD = [];
 let liste_marqueursAD = []
 let AD_affiche = true;
 
+let mode_mesure = false;
+let liste_mesure_selection = [];
+
 
 /*
 ####################
@@ -64,6 +68,43 @@ async function createAD() {
 }
 
 
+function toggleMesureMode(event, map) {
+
+    if (event.target.checked) {
+        mode_mesure = true;
+    }
+    else {
+        mode_mesure = false;
+        // Supprimer les marqueurs autres que ceux des AD
+        for (let marqueur of liste_mesure_selection) {
+            if (marqueur instanceof CoordinatesPoint) {
+                marqueur.masquerMarqueurGeo();
+            }
+        }
+        // Nettoyer la liste pour la prochaine selection
+        liste_mesure_selection = [];
+    }
+
+    // Modification aspect du curseur
+    map.getCanvas().style.cursor = mode_mesure ? 'crosshair' : '';
+}
+
+
+function ajouterPointDeMesure(point) {
+    // Ajout du point à la liste de calcul
+    liste_mesure_selection.push(point);
+    let nb_elements = liste_mesure_selection.length;
+
+    if (nb_elements >= 2) {
+        // calculer les distances des deux derniers points ajoutés
+        let avant_dernier_point = liste_mesure_selection[nb_elements - 2];
+        let dernier_point = liste_mesure_selection[nb_elements - 1];
+        
+        alert(avant_dernier_point.distanceTo(dernier_point));
+    }
+}
+
+
 async function initialiserCarte() {
 
     const MAP = new maplibregl.Map({
@@ -82,7 +123,10 @@ async function initialiserCarte() {
     
     // Échelle en milles nautiques (NM)
     MAP.addControl(
-        new maplibregl.ScaleControl({maxWidth: 100, unit: "nautical"})
+        // Échelle en milles nautiques (NM)
+        // new maplibregl.ScaleControl({maxWidth: 100, unit: "nautical"})
+        // Échelle en kilomètres (KM)
+        new maplibregl.ScaleControl({maxWidth: 100, unit: "metric"})
     );
 
 
@@ -154,6 +198,41 @@ async function initialiserCarte() {
     });
     */
 
+    /*==================== Ajout d'écouteurs sur la carte pour le mode mesure ====================*/
+    MAP.getContainer().addEventListener("click", (event) => {
+        if (!mode_mesure) return;
+
+        // Vérifier si un marqueur est cliqué
+        const marqueur_clique = event.target.closest(".maplibregl-marker");
+
+        if (marqueur_clique !== null) {
+            // Stop la suite du clic sur la carte pour ne pas afficher la popup
+            event.stopImmediatePropagation();
+            // Ajout de l'instance du point à la liste qui contient les points à calculer
+            ajouterPointDeMesure(marqueur_clique.marqueur_instance);
+        }
+    }, true); // Active le mode capture du bubbling
+
+    // Si l'élément cliqué n'est pas un marqueur AD
+    MAP.on('click', (e) => {
+        if (!mode_mesure) return;
+
+        // Stop la suite du clic sur la carte pour ne pas afficher la popup
+        event.stopImmediatePropagation();
+
+        // Creation d'un point et d'un marqueur aux coordonnees selectionnees
+        let point_coordonnees = new CoordinatesPoint(e.lngLat.lng, e.lngLat.lat);
+        point_coordonnees.creerMarqueurGeo();
+        point_coordonnees.afficherMarqueurGeo(MAP);
+
+        // Ajout de ce nouveau point à la liste qui contient les points à calculer
+        ajouterPointDeMesure(point_coordonnees);
+    });
+    /*============================================================================================*/
+
+    // Afficher / masquer les marqueurs des aérodromes
+    document.getElementById("toggle-mode-mesure").addEventListener("change", (event) => {toggleMesureMode(event, MAP)});
+
 
     // #################### CREATION ET AFFICHAGE DES MARQUEURS D'AERODROMES ####################
 
@@ -162,12 +241,13 @@ async function initialiserCarte() {
 
     // Création des marqueurs
     for (let AD of liste_AD) {
-       liste_marqueursAD.push(new MarqueurAD(AD)); 
+       await liste_marqueursAD.push(new MarqueurAD(AD)); 
     }
     MarqueurAD.creerAllMarqueursGeo(liste_marqueursAD);
 
     // Affichage les marqueurs
     MarqueurAD.afficherAllMarqueursGeo(liste_marqueursAD, MAP);
+
 }
 
 

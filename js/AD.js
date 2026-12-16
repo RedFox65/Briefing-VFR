@@ -1,6 +1,18 @@
 /*
 ####################
 #                  #
+#   DEPENDANCES    #
+#                  #
+####################
+*/
+import {REGEX_NOM, REGEX_OACI, REGEX_FREQUENCE, REGEX_LONG_PISTE, 
+        REGEX_ALTITUDE, REGEX_LONGITUDE, REGEX_LATITUDE} from "./globals/constantes.js";
+import {round} from "./globals/fonctions.js";
+
+
+/*
+####################
+#                  #
 #     CLASSES      #
 #                  #
 ####################
@@ -61,9 +73,7 @@ export default class AD {
 
 
     set setNom(nom) {
-        let regex = /^[a-zA-ZÀ-ÿ\ \-']+$/gm;
-
-        if (regex.test(nom)) {
+        if (REGEX_NOM.test(nom)) {
             this.#nom = nom;
         }
         else {
@@ -72,9 +82,7 @@ export default class AD {
     }
 
     set setCodeOACI(codeOACI) {
-        let regex = /^LF[A-Z]{2}$/gm;
-
-        if (regex.test(codeOACI)) {
+        if (REGEX_OACI.test(codeOACI)) {
             this.#codeOACI = codeOACI;
         }
         else {
@@ -83,9 +91,7 @@ export default class AD {
     }
 
     set setFrequence(frequence) {
-        let regex = /^1[0-9]{2}.[0-9]{3}$/gm;
-
-        if (regex.test(frequence)) {
+        if (REGEX_FREQUENCE.test(frequence)) {
             this.#frequence = frequence;
         }
         else {
@@ -94,9 +100,7 @@ export default class AD {
     }
 
     set setLongueurPiste(longueur_piste) {
-        let regex = /^[1-9][0-9]{2,3}$/gm;
-
-        if (regex.test(longueur_piste)) {
+        if (REGEX_LONG_PISTE.test(longueur_piste)) {
             this.#longueur_piste = longueur_piste;
         }
         else {
@@ -105,9 +109,7 @@ export default class AD {
     }
 
     set setAltitude(altitude) {
-        let regex = /^[1-9]{1}[0-9]{1,3}$/gm;
-
-        if (regex.test(altitude)) {
+        if (REGEX_ALTITUDE.test(altitude)) {
             this.#altitude = altitude;
         }
         else {
@@ -116,12 +118,10 @@ export default class AD {
     }
 
     set setLongitude(longitude) {
-        let regex = /^[\-]?[0-9]{1,3}\.[0-9]{1,4}$/gm;
-
         // Arrondi aux dix-millièmes pour avoir une précision d'environ 10 mètres
-        longitude = Math.round(longitude * 10000) / 10000;
+        longitude = round(longitude, 10000);
 
-        if (regex.test(longitude)) {
+        if (REGEX_LONGITUDE.test(longitude)) {
             this.#longitude = longitude;
         }
         else {
@@ -130,12 +130,10 @@ export default class AD {
     }
 
     set setLatitude(latitude) {
-        let regex = /^[\-]?[0-9]{1,3}\.[0-9]{1,4}$/gm;
-
         // Arrondi aux dix-millièmes pour avoir une précision d'environ 10 mètres
-        latitude = Math.round(latitude * 10000) / 10000;
+        latitude = round(latitude, 10000);
 
-        if (regex.test(latitude)) {
+        if (REGEX_LATITUDE.test(latitude)) {
             this.#latitude = latitude;
         }
         else {

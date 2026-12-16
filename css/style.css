@@ -69,7 +69,8 @@ html, body {
 }
 
 .panneau-controle h4 { 
-    margin: 0 0 8px 0; font-size: 0.95rem;
+    margin: 0 0 5px 0;
+    font-size: 0.95rem;
 }
 
 
@@ -144,12 +145,12 @@ html, body {
 /*----- left side -----*/
 
 #btn-aip {
-    top: var(--val-top-btn-infos);
+    top: calc(var(--val-top-btn-infos) + 1*var(--val-vertical-spacing-btn-infos));
     left: var(--val-horizontal-btn);
 }
 
 #btn-supaip {
-    top: calc(var(--val-top-btn-infos) + 1*var(--val-vertical-spacing-btn-infos));
+    top: calc(var(--val-top-btn-infos) + 2*var(--val-vertical-spacing-btn-infos));
     left: var(--val-horizontal-btn);
 }
 
@@ -186,7 +187,7 @@ html, body {
     width: 25em;
     height: 100vh;
     background-color: white;
-    border-radius: 10px;
+    border-radius: 10px 0 0 10px;
     border-color: black;
     border-width: 2px;
     border-left-style: solid;
