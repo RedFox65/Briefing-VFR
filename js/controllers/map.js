@@ -7,9 +7,9 @@
 */
 // MapLibreGl
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.13.0/dist/maplibre-gl.mjs';
-import AD from "./AD.js";
-import MarqueurAD from "./MarqueurAD.js";
-import CoordinatesPoint from './CoordinatesPoint.js';
+import AD from "../models/AD.js";
+import MarqueurAD from "../models/MarqueurAD.js";
+import CoordinatesPoint from '../models/CoordinatesPoint.js';
 
 
 /*
@@ -35,6 +35,9 @@ const wmtsOaciEndpoint = "private/wmts?apikey=ign_scan_ws&";
 ####################
 */
 
+// Liste faisant référence à tous les AD existants
+export let liste_OACI = [];
+
 let liste_AD = [];
 let liste_marqueursAD = []
 let AD_affiche = true;
@@ -55,7 +58,7 @@ async function createAD() {
 
     /*#################### Recuperer la liste des AD stockés ####################*/
     // Chemin depuis index.html
-    let file_AD = await fetch("data/aerodromes/infos_AD.json");
+    let file_AD = await fetch("data/aerodromes/aerodromes.json");
     let liste_AD_file = await file_AD.json();
 
     /*#################### Creation des aerodromes à partir des infos recuperees ####################*/
@@ -64,6 +67,9 @@ async function createAD() {
         // Ajout des AD dans la liste
         liste_AD.push(new AD(infos_AD[0], infos_AD[1], infos_AD[2], infos_AD[3], 
                              infos_AD[4], infos_AD[5], infos_AD[6]));
+        
+        // Ajout de la référence (OACI) du nouvel AD créé
+        liste_OACI.push(infos_AD[1]);
     }
 }
 
@@ -105,7 +111,7 @@ function ajouterPointDeMesure(point) {
 }
 
 
-async function initialiserCarte() {
+export async function initialiserCarte() {
 
     const MAP = new maplibregl.Map({
         container: 'map',
@@ -132,7 +138,7 @@ async function initialiserCarte() {
     );
 
 
-    MAP.on("load", () => {
+    await MAP.on("load", () => {
         // URL WMTS de la couche SCAN-OACI (format JPEG)
         const oaciUrl = ignHost + wmtsOaciEndpoint +
         "SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0" +
@@ -269,4 +275,4 @@ async function initialiserCarte() {
 ####################
 */
 
-initialiserCarte();
+// initialiserCarte();

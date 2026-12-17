@@ -6,8 +6,8 @@
 ####################
 */
 import {REGEX_NOM, REGEX_OACI, REGEX_FREQUENCE, REGEX_LONG_PISTE, 
-        REGEX_ALTITUDE, REGEX_LONGITUDE, REGEX_LATITUDE} from "./globals/constantes.js";
-import {round} from "./globals/fonctions.js";
+        REGEX_ALTITUDE, REGEX_LONGITUDE, REGEX_LATITUDE} from "../globals/constantes.js";
+import {round} from "../globals/fonctions.js";
 
 
 /*

@@ -10,7 +10,7 @@
 :root {
     --color-btn: rgba(0, 0, 255, 0.75);
     --color-btn-hover: rgba(255, 255, 255, 0.75);
-    --color-text-liens: rgba(0, 0, 255, 1);
+    --color-text-liens: black;
 
     --font-size-titre: 28px;
     --font-size-important: 24px;
@@ -172,7 +172,7 @@ html, body {
 
 /*----- left side -----*/
 
-#btn-aip {
+#btn-vac {
     top: calc(var(--val-top-btn-infos) + 1*var(--val-vertical-spacing-btn-infos));
     left: var(--val-horizontal-btn);
 }
@@ -236,7 +236,7 @@ html, body {
 
     /*----- left side -----*/
 
-    #btn-aip {
+    #btn-vac {
         top: calc(var(--val-top-mobile-btn-infos) + 1*var(--val-vertical-spacing-btn-infos));
         left: var(--val-horizontal-mobile-btn);
     }
@@ -273,6 +273,8 @@ html, body {
 /*########## Fenêtre d'informations ##########*/
 
 #fen-infos {
+    display: flex;
+    flex-direction: column;
     position: absolute;
     top: 0;
     right: 0;
@@ -315,18 +317,21 @@ html, body {
     filter: invert(100%);
 }
 
+#fen-infos-donnees {
+    overflow-y: scroll;
+}
+
 .list-donnees {
     padding: 0;
     margin: 3em 1em;
+    list-style: none;
 }
 
 .nom-donnee {
-    list-style: none;
-    font-size: var(--font-size-text);
-    color: var(--color-text-liens);
     width: 100%;
     margin-bottom: 1.5em;
     padding: 0.25em;
+    border-bottom: 1px black solid;
 }
 
 .nom-donnee:hover {
@@ -339,6 +344,8 @@ html, body {
     width: 100%;
     height: 100%;
     box-sizing: border-box;
+    color: var(--color-text-liens);
+    text-decoration: none;
 }
 
 @media screen and (max-width: 768px) {
@@ -352,6 +359,8 @@ html, body {
 /*########## Fenêtre NOTAM ##########*/
 
 #fen-notam {
+    display: flex;
+    flex-direction: column;
     position: absolute;
     top: 3%;
     left: 25%;
@@ -396,6 +405,14 @@ html, body {
     border-style: solid;
     border-width: 2px;
     filter: invert(100%);
+}
+
+#fen-notam-donnees {
+    overflow: scroll;
+}
+
+#fen-notam-donnees > .list-donnees {
+    width: 100%;
 }
 
 @media screen and (max-width: 768px) {
