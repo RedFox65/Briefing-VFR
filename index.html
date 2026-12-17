@@ -28,26 +28,27 @@
     
         <!-- Carte en fond de page -->
         <div id="map"></div>
-        <!-- Coordonnées de la souris (lat, long) -->
-        <p id="coordinates"></p>
         
         <!-- Activation / Désactivation d'effets sur la carte -->
         <div class="panneau-controle">
-            <h4>Carte Aéronautique OACI (1:500 000)</h4>
-            <label>
-                <input type="checkbox" id="toggle-oaci" checked> Afficher la carte OACI
-            </label>
-            <label>
-                <input type="checkbox" id="toggle-marqueurs" checked> Afficher les aérodromes
-            </label>
-            <!-- <div style="margin-top: 8px;">
-                Opacité OACI : <input type="range" id="opacite-oaci" min="0" max="1" step="0.05" value="1">
-            </div> -->
-            <!-- Activation / Désactivation du mode de calcul de distances -->
-            <h4>Modes :</h4>
-            <label>
-                <input type="checkbox" id="toggle-mode-mesure"> Calculer des distances
-            </label>
+            <h4 id="menu-deroulant-carte">Fonctionnalités de la carte</h4>
+            <div id="sous-menu-carte">
+                <h4>Carte Aéronautique OACI (1:500 000)</h4>
+                <label>
+                    <input type="checkbox" id="toggle-oaci" checked> Afficher la carte OACI
+                </label>
+                <label>
+                    <input type="checkbox" id="toggle-marqueurs" checked> Afficher les aérodromes
+                </label>
+                <!-- <div style="margin-top: 8px;">
+                    Opacité OACI : <input type="range" id="opacite-oaci" min="0" max="1" step="0.05" value="1">
+                </div> -->
+                <!-- Activation / Désactivation du mode de calcul de distances -->
+                <h4>Modes :</h4>
+                <label>
+                    <input type="checkbox" id="toggle-mode-mesure"> Calculer des distances
+                </label>
+            </div>
         </div>
 
         <!-- Boutons d'informations -->
@@ -60,6 +61,9 @@
         <button id="btn-temsi" class="btn-infos actions-fen-infos"><img src="./images/svg/thermometer-sun.svg" alt=""></button>
         <button id="btn-wintem" class="btn-infos actions-fen-infos"><img src="./images/svg/wind.svg" alt=""></button>
         
+        <!-- Menu déroulant des boutons d'informations en version mobile -->
+        <img src="images/svg/menu.svg" alt="Fonctionnalités carte" id="menu-burger-btn-infos">
+
         <!-- Fenêtre contenant les informations -->
         <aside id="fen-infos" class="hidden">
             <div id="fen-infos-titre">
@@ -82,9 +86,13 @@
             </div>
             <hr class="space-bar">
         </aside>
+
+        <!-- Coordonnées de la souris (lat, long) -->
+        <p id="coordinates"></p>
         
-        <footer class="avertissement">
-            <p>⚠️ Document d'information uniquement — Ne remplace pas la documentation officielle à jour du SIA (cartes, cartes VAC, NOTAM, SUP AIP) pour la préparation d'un vol VFR.</p>
+        <footer>
+            <img src="images/svg/danger.svg" alt="i" id="menu-deroulant-avertissement">
+            <p class="avertissement">⚠️ Document d'information uniquement — Ne remplace pas la documentation officielle à jour du SIA (cartes, cartes VAC, NOTAM, SUP AIP) pour la préparation d'un vol VFR.</p>
         </footer>
         
 

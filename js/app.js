@@ -59,6 +59,14 @@ function affichage_fen_notam() {
 const btn_fen_infos = document.querySelectorAll(".actions-fen-infos");
 const btn_fen_notam = document.querySelectorAll("#btn-notam, #close-fen-notam");
 
+const menu_deroulant_carte = document.getElementById("menu-deroulant-carte");
+const sous_menu_carte = document.getElementById("sous-menu-carte");
+
+const menu_burger_btn_infos = document.images["menu-burger-btn-infos"];
+
+const menu_deroulant_avertissement = document.images["menu-deroulant-avertissement"];
+const avertissement_paragraphe = document.querySelector(".avertissement");
+
 
 // Ajoute un détecteur d'évènement sur les boutons
 btn_fen_infos.forEach((btn, ind) => {
@@ -69,3 +77,28 @@ btn_fen_infos.forEach((btn, ind) => {
 btn_fen_notam.forEach(btn => {
     btn.addEventListener("click", affichage_fen_notam);
 });
+
+
+menu_deroulant_carte.addEventListener("click", () => {
+    menu_deroulant_carte.classList.toggle("open");
+    sous_menu_carte.classList.toggle("open");
+});
+
+
+menu_burger_btn_infos.addEventListener("click", () => {
+    if (menu_burger_btn_infos.getAttribute("src") === "images/svg/menu.svg") {
+        menu_burger_btn_infos.src = "images/svg/x.svg"
+    }
+    else {
+        menu_burger_btn_infos.src = "images/svg/menu.svg"
+    }
+
+    for (let btn_infos of btn_fen_infos) {
+        btn_infos.classList.toggle("open");
+    }
+})
+
+
+menu_deroulant_avertissement.addEventListener("click", () => {
+    avertissement_paragraphe.classList.toggle("open");
+})
