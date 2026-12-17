@@ -28,8 +28,6 @@
     
         <!-- Carte en fond de page -->
         <div id="map"></div>
-        <!-- Coordonnées de la souris (lat, long) -->
-        <p id="coordinates"></p>
         
         <!-- Activation / Désactivation d'effets sur la carte -->
         <div class="panneau-controle">
@@ -53,9 +51,6 @@
             </div>
         </div>
 
-        <!-- Menu déroulant en version mobile -->
-        <img src="images/svg/menu.svg" alt="Fonctionnalités carte" class="menu-deroulant-carte">
-
         <!-- Boutons d'informations -->
         <button id="btn-notam">NOTAM</button>
         
@@ -66,6 +61,9 @@
         <button id="btn-temsi" class="btn-infos actions-fen-infos"><img src="./images/svg/thermometer-sun.svg" alt=""></button>
         <button id="btn-wintem" class="btn-infos actions-fen-infos"><img src="./images/svg/wind.svg" alt=""></button>
         
+        <!-- Menu déroulant des boutons d'informations en version mobile -->
+        <img src="images/svg/menu.svg" alt="Fonctionnalités carte" id="menu-burger-btn-infos">
+
         <!-- Fenêtre contenant les informations -->
         <aside id="fen-infos" class="hidden">
             <div id="fen-infos-titre">
@@ -88,9 +86,13 @@
             </div>
             <hr class="space-bar">
         </aside>
+
+        <!-- Coordonnées de la souris (lat, long) -->
+        <p id="coordinates"></p>
         
-        <footer class="avertissement">
-            <p>⚠️ Document d'information uniquement — Ne remplace pas la documentation officielle à jour du SIA (cartes, cartes VAC, NOTAM, SUP AIP) pour la préparation d'un vol VFR.</p>
+        <footer>
+            <img src="images/svg/danger.svg" alt="i" id="menu-deroulant-avertissement">
+            <p class="avertissement">⚠️ Document d'information uniquement — Ne remplace pas la documentation officielle à jour du SIA (cartes, cartes VAC, NOTAM, SUP AIP) pour la préparation d'un vol VFR.</p>
         </footer>
         
 

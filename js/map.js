@@ -115,11 +115,13 @@ async function initialiserCarte() {
     });
 
 
+    /*
     // Commandes de zoom et de rotations
     MAP.addControl(
         new maplibregl.NavigationControl(),
-        "top-right"
+        "bottom-right"
     );
+    */
     
     // Échelle en milles nautiques (NM)
     MAP.addControl(
@@ -149,7 +151,14 @@ async function initialiserCarte() {
             bounds: [-5.5, 41.0, 10.0, 51.5], // ne charge les tuiles que sur la France (évite les 404 hors zone)
             attribution: "© IGN / SIA - Géoplateforme"
         });
-        
+
+        // Forcer l'icône d'informations maplibre fermé au démarage
+        const infos_maplibre = document.querySelector('.maplibregl-ctrl-attrib');
+        if (infos_maplibre) {
+            infos_maplibre.classList.remove('maplibregl-compact-show');
+            infos_maplibre.removeAttribute('open');
+        }
+
         MAP.addLayer({
             id: "couche-oaci",
             type: "raster",
