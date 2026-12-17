@@ -278,9 +278,9 @@ html, body {
     position: absolute;
     top: 0;
     right: 0;
-    z-index: 30;
-    width: 25em;
-    height: 100vh;
+    z-index: 1;
+    width: 75%;
+    height: 100%;
     background-color: white;
     border-radius: 10px 0 0 10px;
     border-color: black;
@@ -468,8 +468,8 @@ footer {
 
 .avertissement {
     position: fixed;
+    right: 20%;
     bottom: 0;
-    left: 35em;
     z-index: 1;
     width: 45em;
     min-height: 4em;
@@ -495,8 +495,8 @@ footer {
 
     .avertissement.open {
         display: block;
-        left: 1em;
-        bottom: 3em;
+        right: 4%;
+        bottom: 7%;
         width: 25em;
     }
 }
