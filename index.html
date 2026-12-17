@@ -50,23 +50,19 @@
         </div>
 
         <!-- Boutons d'informations -->
-        <button id="btn-notam">NOTAM</button>
-        
-        <button id="btn-vac" class="btn-infos actions-fen-infos"><img src="./images/svg/file-text.svg" alt=""></button>
-        <button id="btn-supaip" class="btn-infos actions-fen-infos"><img src="./images/svg/file-stack.svg" alt=""></button>
-        <button id="btn-metar" class="btn-infos actions-fen-infos"><img src="./images/svg/cloud-sun.svg" alt=""></button>
-        <button id="btn-taf" class="btn-infos actions-fen-infos"><img src="./images/svg/cloud-alert.svg" alt=""></button>
-        <button id="btn-temsi" class="btn-infos actions-fen-infos"><img src="./images/svg/thermometer-sun.svg" alt=""></button>
-        <button id="btn-wintem" class="btn-infos actions-fen-infos"><img src="./images/svg/wind.svg" alt=""></button>
+        <button id="btn-vac" class="btn-infos"><img src="./images/svg/file-text.svg" alt=""></button>
+        <button id="btn-supaip" class="btn-infos"><img src="./images/svg/file-stack.svg" alt=""></button>
+        <button id="btn-temsi" class="btn-infos"><img src="./images/svg/thermometer-sun.svg" alt=""></button>
+        <button id="btn-wintem" class="btn-infos"><img src="./images/svg/wind.svg" alt=""></button>
         
         <!-- Menu déroulant des boutons d'informations en version mobile -->
         <img src="images/svg/menu.svg" alt="Fonctionnalités carte" id="menu-burger-btn-infos">
 
-        <!-- Fenêtre contenant les informations -->
+        <!-- Fenêtre contenant les informations générales -->
         <aside id="fen-infos" class="hidden">
             <div id="fen-infos-titre">
-                <p id="type_infos"></p>
-                <img id="close-fen-infos" class="actions-fen-infos" src="./images/svg/x.svg" alt="">
+                <p id="type-infos"></p>
+                <img id="close-fen-infos" src="./images/svg/x.svg" alt="">
             </div>
             <hr class="space-bar">
             <div id="fen-infos-donnees">
@@ -74,16 +70,16 @@
             </div>
         </aside>
         
-        <!-- Fenêtre contenant les NOTAM -->
-        <aside id="fen-notam" class="hidden">
+        <!-- Fenêtre contenant les informations des AD-->
+        <aside id="fen-infos-AD" class="hidden">
             <div>
-                <p>NOTAM</p>
-                <img id="close-fen-notam" src="./images/svg/x.svg" alt="">
+                <p id="type-infos-AD"></p>
+                <img id="close-fen-infos-AD" src="./images/svg/x.svg" alt="">
             </div>
             <hr class="space-bar">
-            <div id="fen-notam-donnees">
+            <div id="fen-infos-AD-donnees">
                 <ul class="list-donnees">
-                    <li class="nom-donnee"><a href="">TEST</a></li>
+                    <li class="nom-donnee">LFRO 172100Z AUTO 17013KT 140V200 9999 BKN019 BKN039 OVC045 10/08 Q0997</li>
                 </ul>
             </div>
         </aside>

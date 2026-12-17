@@ -17,17 +17,17 @@ import {liste_OACI} from "./map.js";
 */
 
 function affichage_fen_infos(ind_btn) {
-    /*--------- Affichage Fenêtre d'information (aside) ---------*/
+    /*--------- Affichage Fenêtre d'information génériques (aside) ---------*/
 
-    let types_infos = ["Carte VAC", "SUP-AIP", "METAR", "TAF", "TEMSI", "WINTEM", ""];
+    let types_infos = ["Carte VAC", "SUP-AIP", "TEMSI", "WINTEM"];
 
     let balise_aside = document.getElementById("fen-infos");
-    let title_type = document.getElementById("type_infos");
+    let title_type = document.getElementById("type-infos");
 
     // On vérifie que l'élément existe bien
     if (balise_aside) {
         // L'action est différente si le bouton fermer est cliqué
-        if (types_infos[ind_btn] === "") {
+        if (ind_btn > types_infos.length) {
             balise_aside.classList.add("hidden");
         }
         else {
@@ -43,18 +43,29 @@ function affichage_fen_infos(ind_btn) {
 }
 
 
-function affichage_fen_notam() {
-    /*--------- Affichage Fenêtre NOTAM (aside) ---------*/
+export function affichage_fen_infos_AD(ind_btn, code_OACI = null) {
+    /*--------- Affichage Fenêtre d'information de l'AD (aside) ---------*/
 
-    let balise_aside = document.getElementById("fen-notam");
+    let types_infos = ["METAR", "NOTAM", "TAF"];
+
+    let balise_aside = document.getElementById("fen-infos-AD");
+    let title_type = document.getElementById("type-infos-AD");
 
     // On vérifie que l'élément existe bien
     if (balise_aside) {
         // L'action est différente si le bouton fermer est cliqué
-        balise_aside.classList.toggle("hidden");
-    
+        if (ind_btn > types_infos.length) {
+            balise_aside.classList.add("hidden");
+        }
+        else {
+            title_type.textContent = types_infos[ind_btn];
+            balise_aside.classList.remove("hidden");
+
+            // Importation des données aéronautiques en fonction du type choisit
+            importerInfosByType(title_type.textContent, code_OACI);
+        }
     } else {
-        console.error("L'élément portant l'ID #fen-notam n'a pas été trouvé dans la page.");
+        console.error("L'élément portant l'ID #fen-infos-AD n'a pas été trouvé dans la page.");
     }
 }
 
@@ -83,7 +94,7 @@ function chargerVide() {
     liste_vide.replaceChildren()
 }
 
-function importerInfosByType(type) {
+function importerInfosByType(type, code_OACI = null) {
     
     switch (type) {
 
@@ -118,8 +129,8 @@ function importerInfosByType(type) {
 }
 
 export function initialisationBtnAndInfos() {
-    const btn_fen_infos = document.querySelectorAll(".actions-fen-infos");
-    const btn_fen_notam = document.querySelectorAll("#btn-notam, #close-fen-notam");
+    const btn_fen_infos = document.querySelectorAll(".btn-infos");
+    const close_fen_infos = document.images["close-fen-infos"];
 
     const menu_deroulant_carte = document.getElementById("menu-deroulant-carte");
     const sous_menu_carte = document.getElementById("sous-menu-carte");
@@ -137,11 +148,8 @@ export function initialisationBtnAndInfos() {
         btn.addEventListener("click", () => {affichage_fen_infos(ind)});
     });
 
-
-    // Détecteur d'évènement sur le bouton NOTAM
-    btn_fen_notam.forEach(btn => {
-        btn.addEventListener("click", affichage_fen_notam);
-    });
+    // Fermeture de la fenêtre infos générales
+    close_fen_infos.addEventListener("click", () => {affichage_fen_infos(btn_fen_infos.length + 1)});
 
 
     // Détecteur d'évènement sur le menu déroulant des contrôles de la carte (mobile)
