@@ -59,6 +59,9 @@ function affichage_fen_notam() {
 const btn_fen_infos = document.querySelectorAll(".actions-fen-infos");
 const btn_fen_notam = document.querySelectorAll("#btn-notam, #close-fen-notam");
 
+const menu_deroulant_carte = document.getElementById("menu-deroulant-carte");
+const sous_menu_carte = document.getElementById("sous-menu-carte");
+
 
 // Ajoute un détecteur d'évènement sur les boutons
 btn_fen_infos.forEach((btn, ind) => {
@@ -68,4 +71,10 @@ btn_fen_infos.forEach((btn, ind) => {
 
 btn_fen_notam.forEach(btn => {
     btn.addEventListener("click", affichage_fen_notam);
+});
+
+
+menu_deroulant_carte.addEventListener("click", () => {
+    menu_deroulant_carte.classList.toggle("open");
+    sous_menu_carte.classList.toggle("open");
 });

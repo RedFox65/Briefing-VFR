@@ -33,22 +33,28 @@
         
         <!-- Activation / Désactivation d'effets sur la carte -->
         <div class="panneau-controle">
-            <h4>Carte Aéronautique OACI (1:500 000)</h4>
-            <label>
-                <input type="checkbox" id="toggle-oaci" checked> Afficher la carte OACI
-            </label>
-            <label>
-                <input type="checkbox" id="toggle-marqueurs" checked> Afficher les aérodromes
-            </label>
-            <!-- <div style="margin-top: 8px;">
-                Opacité OACI : <input type="range" id="opacite-oaci" min="0" max="1" step="0.05" value="1">
-            </div> -->
-            <!-- Activation / Désactivation du mode de calcul de distances -->
-            <h4>Modes :</h4>
-            <label>
-                <input type="checkbox" id="toggle-mode-mesure"> Calculer des distances
-            </label>
+            <h4 id="menu-deroulant-carte">Fonctionnalités de la carte</h4>
+            <div id="sous-menu-carte">
+                <h4>Carte Aéronautique OACI (1:500 000)</h4>
+                <label>
+                    <input type="checkbox" id="toggle-oaci" checked> Afficher la carte OACI
+                </label>
+                <label>
+                    <input type="checkbox" id="toggle-marqueurs" checked> Afficher les aérodromes
+                </label>
+                <!-- <div style="margin-top: 8px;">
+                    Opacité OACI : <input type="range" id="opacite-oaci" min="0" max="1" step="0.05" value="1">
+                </div> -->
+                <!-- Activation / Désactivation du mode de calcul de distances -->
+                <h4>Modes :</h4>
+                <label>
+                    <input type="checkbox" id="toggle-mode-mesure"> Calculer des distances
+                </label>
+            </div>
         </div>
+
+        <!-- Menu déroulant en version mobile -->
+        <img src="images/svg/menu.svg" alt="Fonctionnalités carte" class="menu-deroulant-carte">
 
         <!-- Boutons d'informations -->
         <button id="btn-notam">NOTAM</button>

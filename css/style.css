@@ -8,7 +8,7 @@
 */
 
 :root {
-    --color-btn: rgba(0, 0, 255, 0.65);
+    --color-btn: rgba(0, 0, 255, 0.75);
     --color-btn-hover: rgba(255, 255, 255, 0.75);
     --color-text-liens: rgba(0, 0, 255, 1);
 
@@ -50,14 +50,10 @@ html, body {
 }
 
 
-/*########## Panneau de contrôle de la couche OACI ##########*/
+/*########## Panneau de contrôle de la carte ##########*/
 
 .panneau-controle {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 10px;
-    position: absolute;
+    position: fixed;
     top: 15px;
     left: 15px;
     background: rgba(255, 255, 255, 0.95);
@@ -71,6 +67,48 @@ html, body {
 .panneau-controle h4 { 
     margin: 0 0 5px 0;
     font-size: 0.95rem;
+}
+
+#menu-deroulant-carte {
+    display: none;
+}
+
+#sous-menu-carte {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+@media screen and (max-width: 576px) {
+
+    #menu-deroulant-carte {
+        display: block;
+        cursor: pointer;
+        margin-bottom: 10px;
+    }
+
+    #menu-deroulant-carte::before {
+        display: inline-block;
+        content: "❯";
+        margin-right: 10px;
+        transition: transform 0.2s linear;
+    }
+
+    #menu-deroulant-carte.open::before {
+        transform: rotate(90deg);
+    }
+
+    #sous-menu-carte {
+        display: none;
+    }
+
+    #sous-menu-carte.open {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+    }
 }
 
 
