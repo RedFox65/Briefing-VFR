@@ -9,6 +9,7 @@ import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.13.0/dist/maplibre-
 import {R_TERRE} from "../globals/constantes.js";
 import {degToRad, round} from "../globals/fonctions.js";
 import CoordinatesPoint from './CoordinatesPoint.js';
+import {affichage_fen_infos_AD} from '../controllers/app.js';
 
 /*
 ####################
@@ -46,13 +47,35 @@ export default class MarqueurAD{
     #creerContenuPopup() {
         // Creation du bloc d'infos
         const popup_container = document.createElement("div");
+        popup_container.classList.add("popup");
         const p_infos = document.createElement("p");
         p_infos.innerHTML = `<b>${this.#AD.getNom} (${this.#AD.getCodeOACI})</b>
                             <br>Tour : ${this.#AD.getFrequence} MHz
                             <br>Alt : ${this.#AD.getAltitude} ft
                             <br>long. Piste : ${this.#AD.getLongueurPiste} m`;
 
+        const btn_container = document.createElement("div");
+        const metar_btn = document.createElement("button");
+        const notam_btn = document.createElement("button");
+        const taf_btn = document.createElement("button");
+
+        metar_btn.textContent = "METAR";
+        notam_btn.textContent = "NOTAM";
+        taf_btn.textContent = "TAF";
+
+        metar_btn.addEventListener("click", () => {affichage_fen_infos_AD(0, this.#AD.getCodeOACI)});
+        notam_btn.addEventListener("click", () => {affichage_fen_infos_AD(1, this.#AD.getCodeOACI)});
+        taf_btn.addEventListener("click", () => {affichage_fen_infos_AD(2, this.#AD.getCodeOACI)});
+        
+        // Fermeture de la fenêtre infos AD
+        const close_fen_infos_AD = document.images["close-fen-infos-AD"];
+        close_fen_infos_AD.addEventListener("click", () => {affichage_fen_infos_AD(4)});
+
+        btn_container.appendChild(metar_btn);
+        btn_container.appendChild(notam_btn);
+        btn_container.appendChild(taf_btn);
         popup_container.appendChild(p_infos);
+        popup_container.appendChild(btn_container);
 
         return popup_container;
     }

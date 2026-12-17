@@ -17,11 +17,11 @@
     --font-size-text-large: 16px;
     --font-size-text: 14px;
 
-    --val-top-btn-infos: 12em;
+    --val-top-btn-infos: 8em;
     --val-vertical-spacing-btn-infos: 10em;
     --val-horizontal-btn: 5em;
     /* mobile */
-    --val-top-mobile-btn-infos: 8em;
+    --val-top-mobile-btn-infos: 3em;
     --val-bottom-mobile-btn-infos: 5em;
     --val-horizontal-mobile-btn: 2em;
     --val-vertical-mobile-spacing: 7em;
@@ -54,13 +54,22 @@ html, body {
     height: 100%;
 }
 
+.popup > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
 
 /*########## Panneau de contrôle de la carte ##########*/
 
 .panneau-controle {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
     position: fixed;
     top: 15px;
-    left: 15px;
+    right: 15px;
     background-color: rgba(255, 255, 255, 0.95);
     padding: 12px 15px;
     border-radius: 8px;
@@ -173,35 +182,23 @@ html, body {
 /*----- left side -----*/
 
 #btn-vac {
-    top: calc(var(--val-top-btn-infos) + 1*var(--val-vertical-spacing-btn-infos));
+    top: var(--val-top-btn-infos);
     left: var(--val-horizontal-btn);
 }
 
 #btn-supaip {
-    top: calc(var(--val-top-btn-infos) + 2*var(--val-vertical-spacing-btn-infos));
-    left: var(--val-horizontal-btn);
-}
-
-/*----- right side -----*/
-
-#btn-metar {
-    top: var(--val-top-btn-infos);
-    right: var(--val-horizontal-btn);
-}
-
-#btn-taf {
     top: calc(var(--val-top-btn-infos) + 1*var(--val-vertical-spacing-btn-infos));
-    right: var(--val-horizontal-btn);
+    left: var(--val-horizontal-btn);
 }
 
 #btn-temsi {
     top: calc(var(--val-top-btn-infos) + 2*var(--val-vertical-spacing-btn-infos));
-    right: var(--val-horizontal-btn);
+    left: var(--val-horizontal-btn);
 }
 
 #btn-wintem {
     top: calc(var(--val-top-btn-infos) + 3*var(--val-vertical-spacing-btn-infos));
-    right: var(--val-horizontal-btn);
+    left: var(--val-horizontal-btn);
 }
 
 #menu-burger-btn-infos {
@@ -230,47 +227,32 @@ html, body {
         display: flex;
     }
 
-    #btn-notam {
-        right: var(--val-horizontal-mobile-btn);
-    }
 
     /*----- left side -----*/
 
     #btn-vac {
-        top: calc(var(--val-top-mobile-btn-infos) + 1*var(--val-vertical-spacing-btn-infos));
+        top: var(--val-top-mobile-btn-infos);
         left: var(--val-horizontal-mobile-btn);
     }
 
     #btn-supaip {
-        top: calc(var(--val-top-mobile-btn-infos) + 2*var(--val-vertical-spacing-btn-infos));
-        left: var(--val-horizontal-mobile-btn);
-    }
-
-    /*----- right side -----*/
-
-    #btn-metar {
-        top: var(--val-top-mobile-btn-infos);
-        right: var(--val-horizontal-mobile-btn);
-    }
-
-    #btn-taf {
         top: calc(var(--val-top-mobile-btn-infos) + 1*var(--val-vertical-spacing-btn-infos));
-        right: var(--val-horizontal-mobile-btn);
+        left: var(--val-horizontal-mobile-btn);
     }
 
     #btn-temsi {
         top: calc(var(--val-top-mobile-btn-infos) + 2*var(--val-vertical-spacing-btn-infos));
-        right: var(--val-horizontal-mobile-btn);
+        left: var(--val-horizontal-mobile-btn);
     }
 
     #btn-wintem {
         top: calc(var(--val-top-mobile-btn-infos) + 3*var(--val-vertical-spacing-btn-infos));
-        right: var(--val-horizontal-mobile-btn);
+        left: var(--val-horizontal-mobile-btn);
     }
 }
 
 
-/*########## Fenêtre d'informations ##########*/
+/*########## Fenêtre informations générales ##########*/
 
 #fen-infos {
     display: flex;
@@ -356,9 +338,9 @@ html, body {
 }
 
 
-/*########## Fenêtre NOTAM ##########*/
+/*########## Fenêtre informations AD ##########*/
 
-#fen-notam {
+#fen-infos-AD {
     display: flex;
     flex-direction: column;
     position: absolute;
@@ -374,21 +356,21 @@ html, body {
     border-style: solid;
 }
 
-#fen-notam > div {
+#fen-infos-AD > div {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin: 1em 1em;
 }
 
-#fen-notam > div > p {
+#fen-infos-AD > div > p {
     margin-left: auto;
     margin-right: auto;
     font-size: var(--font-size-important);
     font-weight: bolder;
 }
 
-#close-fen-notam {
+#close-fen-infos-AD {
     width: 2em;
     height: 2em;
     margin-right: 1em;
@@ -399,7 +381,7 @@ html, body {
     border-width: 2px;
 }
 
-#close-fen-notam:hover {
+#close-fen-infos-AD:hover {
     background-color: rgb(0, 255, 255, 0.8);
     border-color: black;
     border-style: solid;
@@ -407,17 +389,22 @@ html, body {
     filter: invert(100%);
 }
 
-#fen-notam-donnees {
+#fen-infos-AD-donnees {
     overflow: scroll;
 }
 
-#fen-notam-donnees > .list-donnees {
+#fen-infos-AD-donnees > .list-donnees {
     width: 100%;
+}
+
+.nom-donnee:hover {
+    box-shadow: none;
+    border-radius: 0;
 }
 
 @media screen and (max-width: 768px) {
     
-    #fen-notam {
+    #fen-infos-AD {
         width: 80%;
         left: 10%;
     }

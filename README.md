@@ -17,13 +17,36 @@ Clément COIRIER
 
 ## Version
 
-v0.2.26
+v0.3.26
 
-version = (n° de modifications importantes.n° de modification mineure.année de sortie)
+version = < n° de modif/fonctionnalité importante >.
+          < n° de modif/fonctionnalité mineure >.
+          < année de sortie >
 
 
 ## Architecture
 
+```
+Birefing-VFR/
+    |
+    |-- css/
+    |    |-- style.css
+    |-- data/
+    |    |-- aerodromes/
+    |             |-- cartes-vac/
+    |             |-- aerodromes.json
+    |-- images/
+    |     |-- svg
+    |-- js/
+    |    |-- controllers
+    |    |-- globals
+    |    |-- models
+    |    |-- main.js
+    |-- script/
+    |-- index.html
+    |-- README.md
+
+```
 
 ## Project status
 
