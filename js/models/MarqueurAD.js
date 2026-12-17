@@ -6,8 +6,8 @@
 ####################
 */
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.13.0/dist/maplibre-gl.mjs';
-import {R_TERRE} from "./globals/constantes.js";
-import {degToRad, round} from "./globals/fonctions.js";
+import {R_TERRE} from "../globals/constantes.js";
+import {degToRad, round} from "../globals/fonctions.js";
 import CoordinatesPoint from './CoordinatesPoint.js';
 
 /*
