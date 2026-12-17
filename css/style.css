@@ -279,7 +279,7 @@ html, body {
     top: 0;
     right: 0;
     z-index: 1;
-    width: 75%;
+    width: 26%;
     height: 100%;
     background-color: white;
     border-radius: 10px 0 0 10px;
@@ -351,7 +351,7 @@ html, body {
 @media screen and (max-width: 768px) {
     
     #fen-infos {
-        width: 20em;
+        width: 75%;
     }
 }
 
