@@ -19,7 +19,7 @@ import {liste_OACI} from "./map.js";
 function affichage_fen_infos(ind_btn) {
     /*--------- Affichage Fenêtre d'information génériques (aside) ---------*/
 
-    let types_infos = ["Carte VAC", "SUP-AIP", "TEMSI", "WINTEM"];
+    let types_infos = ["Cartes VAC", "SUP-AIP", "TEMSI", "WINTEM"];
 
     let balise_aside = document.getElementById("fen-infos");
     let title_type = document.getElementById("type-infos");
@@ -98,7 +98,7 @@ function importerInfosByType(type, code_OACI = null) {
     
     switch (type) {
 
-        case "Carte VAC":
+        case "Cartes VAC":
             chargerVide();
             chargerCartesVac();
             break;
