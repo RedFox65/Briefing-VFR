@@ -18,13 +18,13 @@
     --font-size-text: 14px;
 
     --val-top-btn-infos: 8em;
-    --val-vertical-spacing-btn-infos: 10em;
+    --val-vertical-spacing: 10em;
     --val-horizontal-btn: 5em;
     /* mobile */
     --val-top-mobile-btn-infos: 3em;
     --val-bottom-mobile-btn-infos: 5em;
     --val-horizontal-mobile-btn: 2em;
-    --val-vertical-mobile-spacing: 7em;
+    --val-vertical-mobile-spacing: 8em;
 }
 
 
@@ -187,17 +187,17 @@ html, body {
 }
 
 #btn-supaip {
-    top: calc(var(--val-top-btn-infos) + 1*var(--val-vertical-spacing-btn-infos));
+    top: calc(var(--val-top-btn-infos) + 1*var(--val-vertical-spacing));
     left: var(--val-horizontal-btn);
 }
 
 #btn-temsi {
-    top: calc(var(--val-top-btn-infos) + 2*var(--val-vertical-spacing-btn-infos));
+    top: calc(var(--val-top-btn-infos) + 2*var(--val-vertical-spacing));
     left: var(--val-horizontal-btn);
 }
 
 #btn-wintem {
-    top: calc(var(--val-top-btn-infos) + 3*var(--val-vertical-spacing-btn-infos));
+    top: calc(var(--val-top-btn-infos) + 3*var(--val-vertical-spacing));
     left: var(--val-horizontal-btn);
 }
 
@@ -210,7 +210,7 @@ html, body {
     #menu-burger-btn-infos {
         display: block;
         position: absolute;
-        bottom: var(--val-bottom-mobile-btn-infos);
+        top: var(--val-top-mobile-btn-infos);
         left: var(--val-horizontal-mobile-btn);
         background-color: rgba(255, 255, 255, 0.95);
         padding: 5px;
@@ -231,22 +231,22 @@ html, body {
     /*----- left side -----*/
 
     #btn-vac {
-        top: var(--val-top-mobile-btn-infos);
+        top: calc(var(--val-top-mobile-btn-infos) + 1*var(--val-vertical-mobile-spacing));
         left: var(--val-horizontal-mobile-btn);
     }
 
     #btn-supaip {
-        top: calc(var(--val-top-mobile-btn-infos) + 1*var(--val-vertical-spacing-btn-infos));
+        top: calc(var(--val-top-mobile-btn-infos) + 2*var(--val-vertical-mobile-spacing));
         left: var(--val-horizontal-mobile-btn);
     }
 
     #btn-temsi {
-        top: calc(var(--val-top-mobile-btn-infos) + 2*var(--val-vertical-spacing-btn-infos));
+        top: calc(var(--val-top-mobile-btn-infos) + 3*var(--val-vertical-mobile-spacing));
         left: var(--val-horizontal-mobile-btn);
     }
 
     #btn-wintem {
-        top: calc(var(--val-top-mobile-btn-infos) + 3*var(--val-vertical-spacing-btn-infos));
+        top: calc(var(--val-top-mobile-btn-infos) + 4*var(--val-vertical-mobile-spacing));
         left: var(--val-horizontal-mobile-btn);
     }
 }
