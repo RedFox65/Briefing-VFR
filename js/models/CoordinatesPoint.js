@@ -27,6 +27,7 @@ export default class CoordinatesPoint {
     #altitude;
     #popup_infos;
     #marqueur_geo;
+    marqueur_instance
 
     constructor(longitude, latitude) {
         this.setLongitude = longitude;
@@ -140,6 +141,25 @@ export default class CoordinatesPoint {
 
     masquerMarqueurGeo() {
         this.#marqueur_geo.remove();
+    }
+
+    setMarqueurColor(couleur = "#ff0000") {
+        const svg = this.#marqueur_geo.getElement().querySelector('svg');
+
+        if (svg) {
+            svg.querySelectorAll('g')[2].setAttribute('fill', couleur);
+        }
+        return this;
+    }
+
+    setMarqueurScale(echelle = 1) {
+        const svg = this.#marqueur_geo.getElement().querySelector('svg');
+        
+        if (svg) {
+            svg.setAttribute('width', 27 * echelle);
+            svg.setAttribute('height', 41 * echelle);
+        }
+        return this;
     }
 
     distanceTo(point) {

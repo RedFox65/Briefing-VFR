@@ -108,6 +108,25 @@ export default class MarqueurAD{
         this.#marqueur_geo.remove();
     }
 
+    setMarqueurColor(couleur = "#0055ff") {
+        const svg = this.#marqueur_geo.getElement().querySelector('svg');
+
+        if (svg) {
+            svg.querySelectorAll('g')[2].setAttribute('fill', couleur);
+        }
+        return this;
+    }
+
+    setMarqueurScale(echelle = 1) {
+        const svg = this.#marqueur_geo.getElement().querySelector('svg');
+        
+        if (svg) {
+            svg.setAttribute('width', 27 * echelle);
+            svg.setAttribute('height', 41 * echelle);
+        }
+        return this;
+    }
+
     afficherPopup() {
         this.#marqueur_geo.togglePopup();
     }

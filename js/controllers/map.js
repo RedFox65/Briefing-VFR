@@ -86,6 +86,9 @@ function toggleMesureMode(event, map) {
             if (marqueur instanceof CoordinatesPoint) {
                 marqueur.masquerMarqueurGeo();
             }
+            else if (marqueur instanceof MarqueurAD) {
+                marqueur.setMarqueurColor();
+            }
         }
         // Nettoyer la liste pour la prochaine selection
         liste_mesure_selection = [];
@@ -97,9 +100,37 @@ function toggleMesureMode(event, map) {
 
 
 function ajouterPointDeMesure(point) {
-    // Ajout du point à la liste de calcul
-    liste_mesure_selection.push(point);
-    let nb_elements = liste_mesure_selection.length;
+
+    let ind_point = liste_mesure_selection.indexOf(point, 0);
+    let nb_elements;
+
+    // Ajout du point à la liste de calcul si non présent, supprime sinon
+    if (ind_point === -1) {
+        // Ajout du point
+        liste_mesure_selection.push(point);
+        nb_elements = liste_mesure_selection.length;
+
+        // Changer les couleurs des marqueurs pour faire un départ et une arrivée
+        if (nb_elements >= 2) {
+            liste_mesure_selection[nb_elements - 1].setMarqueurColor("#ff0000");
+            liste_mesure_selection[nb_elements - 2].setMarqueurColor("#047857");
+        }
+        else {
+            // Si il n'y a qu'un seul point, dépar tpar défaut
+            liste_mesure_selection[0].setMarqueurColor("#047857")
+        }
+    }
+    else {
+        // Suppression du point (renvoie un tableau donc on garde que le premier elem)
+        let point_supp = liste_mesure_selection.splice(ind_point, 1)[0];
+        
+        if (point_supp instanceof MarqueurAD) {
+            point_supp.setMarqueurColor();
+        }
+        else if (point_supp instanceof CoordinatesPoint) {
+            point_supp.masquerMarqueurGeo();
+        }
+    }
 
     if (nb_elements >= 2) {
         // calculer les distances des deux derniers points ajoutés
@@ -121,13 +152,11 @@ export async function initialiserCarte() {
     });
 
 
-    /*
     // Commandes de zoom et de rotations
     MAP.addControl(
         new maplibregl.NavigationControl(),
         "bottom-right"
     );
-    */
     
     // Échelle en milles nautiques (NM)
     MAP.addControl(
@@ -220,7 +249,15 @@ export async function initialiserCarte() {
         // Vérifier si un marqueur est cliqué
         const marqueur_clique = event.target.closest(".maplibregl-marker");
 
-        if (marqueur_clique !== null) {
+        if ((marqueur_clique !== null) && (marqueur_clique.marqueur_instance instanceof MarqueurAD)) {
+            // Stop la suite du clic sur la carte pour ne pas afficher la popup
+            event.stopImmediatePropagation();
+            // Mettre le marqueur en évidence
+            marqueur_clique.marqueur_instance.setMarqueurColor("#ff0000");
+            // Ajout de l'instance du point à la liste qui contient les points à calculer
+            ajouterPointDeMesure(marqueur_clique.marqueur_instance);
+        }
+        else if ((marqueur_clique !== null) && (marqueur_clique.marqueur_instance instanceof CoordinatesPoint)) {
             // Stop la suite du clic sur la carte pour ne pas afficher la popup
             event.stopImmediatePropagation();
             // Ajout de l'instance du point à la liste qui contient les points à calculer
@@ -229,14 +266,11 @@ export async function initialiserCarte() {
     }, true); // Active le mode capture du bubbling
 
     // Si l'élément cliqué n'est pas un marqueur AD
-    MAP.on('click', (e) => {
+    MAP.on('click', (event) => {
         if (!mode_mesure) return;
 
-        // Stop la suite du clic sur la carte pour ne pas afficher la popup
-        event.stopImmediatePropagation();
-
         // Creation d'un point et d'un marqueur aux coordonnees selectionnees
-        let point_coordonnees = new CoordinatesPoint(e.lngLat.lng, e.lngLat.lat);
+        let point_coordonnees = new CoordinatesPoint(event.lngLat.lng, event.lngLat.lat);
         point_coordonnees.creerMarqueurGeo();
         point_coordonnees.afficherMarqueurGeo(MAP);
 
